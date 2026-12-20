@@ -301,6 +301,9 @@ if(COMMAND xpExternPackage)
     "set(PROTOBUF_PROTOC_EXECUTABLE ${PROJECT_NAME}::protoc) # TRICKY: match name in -module.cmake"
     "get_target_property(PROTOBUF_INCLUDE_DIR ${PROJECT_NAME}::libprotobuf INTERFACE_INCLUDE_DIRECTORIES)"
     "list(APPEND reqVars PROTOBUF_INCLUDE_DIR PROTOBUF_PROTOC_EXECUTABLE)"
+    "if(NOT COMMAND protobuf_generate)"
+    "  include(\${CMAKE_CURRENT_LIST_DIR}/protobuf-config-orig.cmake) # cps consumers need the generate functions too"
+    "endif()"
     ""
     )
   xpExternPackage(REPO_NAME protobuf
